@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MsDiff</AssemblyName>
+    <RootNamespace>MsDiff.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>AppIcon\MsDiff.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>ja</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- 実物表示で使う部品。どちらも、実物表示を使うまで読み込まない -->
+  <ItemGroup>
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="162.0.8244" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!-- 互換モードで文書を描くページと、使っている部品のライセンス -->
+  <ItemGroup>
+    <None Update="Assets\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(PkgMicrosoft_Web_WebView2)\LICENSE.txt" Link="Assets\licenses\WebView2.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('$(PkgMicrosoft_Web_WebView2)\LICENSE.txt')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MsDiff.Core\MsDiff.Core.csproj" />
+  </ItemGroup>
+
+</Project>

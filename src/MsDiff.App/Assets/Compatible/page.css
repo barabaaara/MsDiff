@@ -1,0 +1,9 @@
+/* 1ページを1枚の紙に印刷する。紙の大きさは、page.jsが決める */
+html, body { margin: 0; padding: 0; background: white; }
+* { print-color-adjust: exact; } /* 背景の色を省かずに印刷する */
+.sheet { position: relative; overflow: hidden; break-after: page; }
+.sheet:last-child { break-after: auto; }
+
+/* 図形の中の文字。余白は、Wordの初期値と同じ大きさ */
+.textbox { box-sizing: border-box; width: 100%; height: 100%; padding: 3.6pt 7.2pt; display: flex; flex-direction: column; }
+section.docx svg { overflow: visible; }

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MsDiff.App/MsDiff.App.csproj" />
+  <Project Path="MsDiff.Core/MsDiff.Core.csproj" />
+  <Project Path="MsDiff.Core.Tests/MsDiff.Core.Tests.csproj" />
+</Solution>

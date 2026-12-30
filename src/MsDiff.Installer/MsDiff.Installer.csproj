@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    インストーラーを作る。コンパイルするコードはなく、NuGetからInno Setupを取得して、MsDiff.issを渡すだけ。
+    bat\package.bat が、入れるファイルを用意してから呼び出す。ほかでは使わないため、MsDiff.slnxには含めない。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IncludeDotNet>true</IncludeDotNet>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tools.InnoSetup" Version="6.7.3" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <Target Name="MakeInstaller">
+    <PropertyGroup>
+      <InnoSetupOptions>/Q /DAppVersion=$(Version)</InnoSetupOptions>
+      <InnoSetupOptions Condition="'$(IncludeDotNet)' != 'true'">$(InnoSetupOptions) /DWithoutDotNet</InnoSetupOptions>
+    </PropertyGroup>
+    <Exec Command="&quot;$(PkgTools_InnoSetup)\tools\ISCC.exe&quot; $(InnoSetupOptions) MsDiff.iss" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+</Project>

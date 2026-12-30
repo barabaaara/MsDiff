@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.0.1" />
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="162.0.8244" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MsDiff.Core\MsDiff.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 配置の計算や設定の保存はWPFに依存しないので、ここでテストする -->
+  <ItemGroup>
+    <Compile Include="..\MsDiff.App\Rendering\*.cs" LinkBase="Rendering" />
+    <Compile Include="..\MsDiff.App\Pdf\*.cs" LinkBase="Pdf" />
+    <Compile Include="..\MsDiff.App\FullView\FullViewError.cs" LinkBase="FullView" />
+    <Compile Include="..\MsDiff.App\Services\AppSettings.cs" LinkBase="Services" />
+    <Compile Include="..\MsDiff.App\Services\DataFolder.cs" LinkBase="Services" />
+    <Compile Include="..\MsDiff.App\Services\FullViewMessages.cs" LinkBase="Services" />
+    <Compile Include="..\MsDiff.App\Services\Log.cs" LinkBase="Services" />
+    <Compile Include="..\MsDiff.App\Services\NoteMessages.cs" LinkBase="Services" />
+    <Compile Include="..\MsDiff.App\Services\WorkFolder.cs" LinkBase="Services" />
+  </ItemGroup>
+
+  <!-- テストの中では作れない、旧形式とパスワード付きのファイル。LibreOfficeで作ったもので、内容は架空のもの -->
+  <ItemGroup>
+    <None Update="Samples\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+</Project>

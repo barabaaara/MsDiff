@@ -1,0 +1,9 @@
+# ビルドで作られるもの
+bin/
+obj/
+TestResults/
+publish/
+
+# 開発ツールの個人設定
+.vs/
+*.user

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    画面を実際に操作するテスト。実行中はマウスとキーボードを使うため、MsDiff.slnxには含めない。
+    bat\test-ui.bat は、配布用のビルド（publish\MsDiff）を作り、それをテストする。
+    dotnet test で直接実行すると開発用のビルドをテストし、性能の判定は行わない。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.0.1" />
+  </ItemGroup>
+
+  <!-- 本体は先にビルドするだけで、参照はしない。利用者と同じように、別のプロセスとして起動する -->
+  <ItemGroup>
+    <ProjectReference Include="..\MsDiff.App\MsDiff.App.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MsDiff.App\Rendering\Theme.cs" Link="Shared\Theme.cs" />
+    <Compile Include="..\MsDiff.App\Services\DataFolder.cs" Link="Shared\DataFolder.cs" />
+    <Compile Include="..\MsDiff.Core.Tests\DocxBuilder.cs" Link="Shared\DocxBuilder.cs" />
+    <Compile Include="..\MsDiff.Core.Tests\PptxBuilder.cs" Link="Shared\PptxBuilder.cs" />
+    <Compile Include="..\MsDiff.Core.Tests\XlsxBuilder.cs" Link="Shared\XlsxBuilder.cs" />
+  </ItemGroup>
+
+  <!-- テストで使う見本。Officeで開けるように、必要な部品が揃っている。内容は架空のもの -->
+  <ItemGroup>
+    <None Update="Samples\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\MsDiff.Core.Tests\Samples\**" LinkBase="Samples" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="AppPath" Value="$(MSBuildProjectDirectory)\..\MsDiff.App\bin\$(Configuration)\net10.0-windows\MsDiff.exe" />
+    <AssemblyMetadata Include="PublishedAppPath" Value="$(MSBuildProjectDirectory)\..\..\publish\MsDiff\MsDiff.exe" />
+    <AssemblyMetadata Include="ReportFolder" Value="$(MSBuildProjectDirectory)\TestResults\画面" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="MsDiff.UiTests.Support" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+</Project>
